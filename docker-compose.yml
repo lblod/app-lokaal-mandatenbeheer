@@ -47,22 +47,15 @@ services:
     restart: always
     logging: *default-logging
   triplestore:
-    image: adfreiburg/qlever:latest # sha256:7f07a1d25b4896fa839b41a37ebd6c445adb742095c722e17695f7000e265041
-    entrypoint: ["bash", "-c"]
-    working_dir: /data
-    # since we have user remapping of docker, 0 + 1000 = 1000, our user
-    user: "0:0"
-    # the query-planning-budget is lower so we don't lose a lot of time planning the query. This MAY be a result from there not being GPSO style indexes yet
-    command:
-      - >
-        qlever index || true &&
-        qlever start --log-level DEBUG --run-in-foreground query-planning-budget=200
+    image: ghcr.io/oxigraph/oxigraph
+    command: serve --location /data --bind 0.0.0.0:8890 --union-default-graph
+    #command: load --location /data --file /data/output000004.nq --lenient
     environment:
       SPARQL_UPDATE: "true"
       DEFAULT_GRAPH: "http://mu.semte.ch/application"
     volumes:
       - ./data/db:/data
-      - ./config/qlever/Qleverfile:/data/Qleverfile
+      # - ./config/qlever/Qleverfile:/data/Qleverfile
     labels:
       - "logging=true"
     restart: always

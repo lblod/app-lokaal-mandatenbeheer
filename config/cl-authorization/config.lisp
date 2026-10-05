@@ -11,7 +11,7 @@
 (in-package :client)
 (setf *log-sparql-query-roundtrip* t)
 (setf *backend* "http://triplestore:8890/sparql")
-(setf *backend-type* :qlever)
+(setf *backend-type* :oxigraph)
 (setf *qlever-access-token* "dba")
 
 (in-package :server)

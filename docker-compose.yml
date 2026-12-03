@@ -110,7 +110,7 @@ services:
       - "logging=true"
     logging: *default-logging
   file:
-    image: semtech/mu-file-service:3.4.0
+    image: semtech/mu-file-service:3.5.3
     volumes:
       - ./data/files:/share
     labels:

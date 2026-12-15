@@ -1,0 +1,30 @@
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX ext: <http://mu.semte.ch/vocabularies/ext/>
+DELETE {
+  GRAPH ?g {
+    ?s org:organisation ?org.
+    ?s dct:modified ?mod.
+  }
+}
+INSERT {
+  GRAPH ?g {
+    ?s dct:modified ?now.
+  }
+}
+WHERE {
+  VALUES ?s {
+    <http://data.lblod.info/id/lidmaatschappen/afe00ae0-d309-426b-9d2e-c28b1b60d99c>
+    <http://data.lblod.info/id/lidmaatschappen/1ad0d4ef-52f3-4f42-8a7f-295b80cae06f>
+  }
+  ?s a ?thing.
+  VALUES ?org {
+    <http://data.lblod.info/fracties/ec4ace67-f6e4-45b7-a638-f40fe14defe8>
+  }
+  GRAPH ?g {
+    ?s org:organisation ?org.
+    ?s dct:modified ?mod.
+  }
+  ?g ext:ownedBy ?someone.
+  BIND(NOW() AS ?now)
+}

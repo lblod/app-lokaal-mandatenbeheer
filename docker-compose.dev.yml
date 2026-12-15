@@ -3,12 +3,6 @@ networks:
     driver: bridge
     name: debug
 services:
-  proxy:
-    image: nginx:1.13
-    volumes:
-      - ./config/proxy:/etc/nginx/conf.d
-    ports:
-      - "443:443"
   mocklogin:
     image: lblod/mock-login-service:0.5.0
   frontend:
@@ -93,11 +87,6 @@ services:
     networks:
       - default
       - debug
-  decision-ldes-client:
-    restart: no
-    environment:
-      NODE_ENV: development
-      CRON_PATTERN: "* * * * *" # Every minute
   vendor-login:
     restart: "no"
   sparql-authorization-wrapper:
@@ -126,7 +115,7 @@ services:
     environment:
       DCR_START_FROM_DELTA_TIMESTAMP: "2025-01-01T00:00:00Z"
       DCR_SYNC_BASE_URL: "https://dev.organisaties.abb.lblod.info"
-      #DCR_CRON_PATTERN_DELTA_SYNC: '* * * * *' # this is every minute      
+      #DCR_CRON_PATTERN_DELTA_SYNC: '* * * * *' # this is every minute
   locally-managed-ldes-client:
     restart: "no"
   bb-aalst-ldes-client:

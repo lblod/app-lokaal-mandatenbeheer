@@ -110,7 +110,7 @@ services:
       - "logging=true"
     logging: *default-logging
   file:
-    image: semtech/mu-file-service:3.4.0
+    image: semtech/mu-file-service:3.5.3
     volumes:
       - ./data/files:/share
     labels:
@@ -155,14 +155,14 @@ services:
       LINKING_MANDATEES_CRON_PATTERN: "37 * * * *" # Every hour at 37th minute
       EMAIL_FROM_MANDATARIS_WITHOUT_DECISION: "lokaalmandatenbeheer@abb.vlaanderen.be" # Must be the same as EMAIL_ADDRESS in deliver-email service
       SEND_EMAIL_FOR_MANDATARIS_WITHOUT_DECISION: true
-      BESLUIT_STAGING_GRAPH: http://mu.semte.ch/graphs/besluiten-consumed # must be the same as decision-ldes-client working graph
+      BESLUIT_STAGING_GRAPH: http://mu.semte.ch/graphs/besluiten-consumed # must be the same as decision-ldes-client working graph (now defunct, kept as reference if ever needed again)
   concept-scheme:
     image: lblod/concept-scheme-service:0.0.2
     labels:
       - "logging=true"
     restart: always
   adressenregister:
-    image: lblod/adressenregister-fuzzy-search-service:0.8.0
+    image: lblod/adressenregister-fuzzy-search-service:0.9.0
     labels:
       - "logging=true"
     restart: always

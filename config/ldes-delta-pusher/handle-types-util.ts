@@ -4,7 +4,6 @@ import { log } from "./logger";
 import { InterestingSubject, publish } from "./publisher";
 
 type SubjectFilter = (subjects: string[]) => Promise<InterestingSubject[]>;
-type SubjectAddition = (subject: InterestingSubject) => Promise<string>;
 
 const mapToSubjects = (changesets: Changeset[]) => {
   const subjects = new Set<string>();
@@ -37,8 +36,7 @@ const filterInterestingSubjects = async (
 
 export const publishInterestingSubjects = async (
   changesets: Changeset[],
-  filter: SubjectFilter,
-  addedData?: SubjectAddition
+  filter: SubjectFilter
 ) => {
   const allSubjects = mapToSubjects(changesets);
   const interestingSubjects = await filterInterestingSubjects(
@@ -55,10 +53,6 @@ export const publishInterestingSubjects = async (
   // do this serially to avoid overloading the stream endpoint
   let current: InterestingSubject | undefined;
   while ((current = interestingSubjects.pop())) {
-    let additionalTriples = "";
-    if (addedData) {
-      additionalTriples = await addedData(current);
-    }
-    await publish(current, additionalTriples);
+    await publish(current);
   }
 };

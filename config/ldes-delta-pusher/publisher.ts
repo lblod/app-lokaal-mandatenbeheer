@@ -142,10 +142,7 @@ const streamTargets: Record<LDES_TYPE, string[]> = {
  * @param ldesType the type of the LDES endpoint to publish to (e.g. "public" or "abb")
  * @param subject the uri of the subject to fetch data for and publish
  */
-export const publish = async (
-  subject: InterestingSubject,
-  additionalTriples?: string
-) => {
+export const publish = async (subject: InterestingSubject) => {
   let targets;
   if (typeof subject.ldesType === "string") {
     targets = streamTargets[subject.ldesType];
@@ -164,10 +161,7 @@ export const publish = async (
         );
       }
 
-      let data = await fetchSubjectData(subject, target);
-      if (additionalTriples) {
-        data = `${data}\n${additionalTriples}`;
-      }
+      const data = await fetchSubjectData(subject, target);
 
       log(
         `[${target}] Publishing data for subject ${subject.uri}:\n${data}`,

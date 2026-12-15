@@ -258,26 +258,6 @@ services:
       ENABLE_AUTH: "false"
     volumes:
       - "./data/ldes-feed/:/data/"
-  decision-ldes-client:
-    image: lblod/ldes-client:0.0.3
-    profiles:
-      - isDisabledOnLocalSetup
-    links:
-      - database:database
-      - virtuoso:virtuoso
-    restart: always
-    environment:
-      LDES_BASE: https://mandaten-besluiten.lblod.info/streams/ldes/public/
-      FIRST_PAGE: https://mandaten-besluiten.lblod.info/streams/ldes/public/1
-      TARGET_GRAPH: http://mu.semte.ch/graphs/besluiten-consumed # must be the same as mandataris besluit staging graph
-      WORKING_GRAPH: http://mu.semte.ch/graphs/besluiten-consumed-tmp
-      DIRECT_DATABASE_CONNECTION: "http://virtuoso:8890/sparql"
-      RANDOMIZE_GRAPHS: true
-      BATCH_SIZE: 100
-      BYPASS_MU_AUTH: false
-    labels:
-      - "logging=true"
-    logging: *default-logging
   ##############################################################################
   # VENDOR ENDPOINTS
   ##############################################################################

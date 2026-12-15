@@ -50,19 +50,10 @@ services:
     environment:
       LDES_BASE: https://mandatenbeheer.lblod.info/streams/ldes/public/
       FIRST_PAGE: https://mandatenbeheer.lblod.info/streams/ldes/public/1
-  decision-ldes-client:
-    profiles:
-      - disabled
-  vendor-login:
-    profiles:
-      - disabled
   deliver-email:
     profiles:
       - disabled
   vendor-management-consumer:
-    profiles:
-      - disabled
-  impersonation:
     profiles:
       - disabled
   locally-managed-ldes-client:

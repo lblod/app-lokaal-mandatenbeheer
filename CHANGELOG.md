@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.3.0 (2026-12-16)
+
+> pre-release QA
+
+### :house: Internal
+
+- Bumped mandataris-service to v0.9.17
+- Bumped frontend to v0.9.12
+- Bumped file-service to v3.5.3
+- Bumped adressenregister-fuzzy-search-service to v0.9.0 (behaviour change: non-2xx responses from geo.api.vlaanderen.be / basisregisters.vlaanderen.be now return a 500 instead of an empty `[]` with 200)
+- Removed unused decision-ldes-client (still documented in architecture if ever needed again)
+- Removed unused proxy service and config
+- Replaced docs/LDES.md with GitBook as the source of truth
+- Filled gaps in README and reports README
+- Removed disabled profile for the locally-managed LDES client, set explicit cron time
+- Removed unused tijdsinterval from the LDES feed
+
+### :rocket: Enhancement
+
+- New "no RRN required" form for Limburg
+- Locally-managed LDES consumption now sets hasPrimary source (not published on our own stream)
+- Migration to mark Aalst as locally managed
+
+### :bug: Bug Fix
+
+- Fixed locally-managed-ldes-client image version + added Aalst config
+- Fixed incorrect cardinality caused by lingering links to tombstones (fraction + membership cleanup migrations)
+
+
+
 ## 1.2.1 (2026-10-19)
 
 ### :house: Internal
